@@ -36,6 +36,10 @@
     --icon-url: url('../public/icons/tool.svg');
 }
 
-.a-icon.-smile {
-    --icon-url: url('../../../public/icons/smile.png');
+.a-icon.-github {
+    --icon-url: url('../public/icons/github.svg');
+}
+
+.a-icon.-package {
+    --icon-url: url('../public/icons/package.svg');
 }

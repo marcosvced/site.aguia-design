@@ -9,7 +9,7 @@
     background-size: contain;
     height: calc(var(--logo-size) + 20px);
     width: calc(var(--logo-size) + 20px);
-    cursor: pointer;
+    display: block;
 }
 
 .o-footer .a-footer__title {
@@ -17,8 +17,18 @@
 }
 
 .o-footer .a-footer__title span {
-    opacity: .65;
+    opacity: .8;
 }
-.o-footer .a-footer__subtitle small:not(.-bold)  {
-    opacity: .5;
+
+.o-footer .a-footer__subtitle {
+    color: rgb(235 235 236 / .8);
+}
+
+.o-footer .a-footer__subtitle a,
+.o-footer .a-footer__subtitle b {
+    color: var(--c-light);
+}
+
+.o-footer .a-footer__subtitle .-bold {
+    font-weight: 700;
 }

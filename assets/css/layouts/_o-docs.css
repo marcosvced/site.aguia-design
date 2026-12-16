@@ -1,0 +1,49 @@
+/* Hero */
+.o-hero .a-hero__tagline {
+    display: block;
+    margin-top: 1rem;
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    font-weight: 400;
+    color: rgb(235 235 236 / .85);
+}
+
+.o-hero .m-hero__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: .75rem;
+}
+
+/* Sub-sections */
+.a-get-started__title,
+.a-more-modifiers__title {
+    font-size: 1.25rem;
+    margin: 1.5rem 0 .75rem;
+}
+
+.a-list__hint {
+    font-family: 'Noto Sans', sans-serif;
+    opacity: .8;
+}
+
+.o-get-started pre,
+.o-more-modifiers pre {
+    padding: 1rem 1.5rem;
+}
+
+/* Changelog */
+.m-changelog__list {
+    list-style: none;
+}
+
+.m-changelog__list .a-list__item {
+    align-items: baseline;
+    gap: .25rem 0;
+    margin-bottom: .75rem;
+}
+
+.m-changelog__list .a-changelog__date {
+    min-width: 6.5rem;
+    color: rgb(235 235 236 / .8);
+    font-variant-numeric: tabular-nums;
+}

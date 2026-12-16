@@ -1,69 +1,51 @@
-<script setup lang="js">
-const checkIfIsOnScreen = (item) => {
-  const element = document.querySelector(`#${item.getAttribute('data-item')}`);
-  return element.getBoundingClientRect().top <= (self.innerHeight / 2) && element.getBoundingClientRect().bottom
-      + +self.getComputedStyle(element).marginBottom.replace('px', '') >= (self.innerHeight / 2);
-}
-const isDarkBackground = () => {
-  const item = document.querySelector('.o-hero');
-  const header = document.querySelector('.o-header');
-  if (item.getBoundingClientRect().bottom <= header.offsetHeight) {
-    header.classList.add('-background-dark');
-    document.querySelector('meta[name="theme-color"]').content = '#252734';
-  } else {
-    header.classList.remove('-background-dark');
-    document.querySelector('meta[name="theme-color"]').content = '#333646';
-  }
-}
-const scrollToId = (id) => {
-  const header = document.querySelector('.o-header');
-  const target = document.querySelector(`#${id}`)
-  document.scrollingElement.scroll({
-    top: target.offsetTop - (self.innerHeight - header.offsetHeight) / 2,
-    behavior: 'smooth'
-  })
-}
-const scrollToTop = () => {
-  document.scrollingElement.scroll({top: 0, behavior: 'smooth',})
+<script setup lang="ts">
+const sections = [
+  {id: 'layout', label: 'Layout', icon: '-layers'},
+  {id: 'responsive', label: 'Responsive', icon: '-grid'},
+  {id: 'modifiers', label: 'Modifiers', icon: '-tool'},
+]
+
+const activeId = ref<string | null>(null)
+const isDark = ref(false)
+
+const update = () => {
+  const middle = self.innerHeight / 2
+  activeId.value = sections.find(({id}) => {
+    const element = document.getElementById(id)
+    if (!element) return false
+    const {top, bottom} = element.getBoundingClientRect()
+    const marginBottom = parseFloat(self.getComputedStyle(element).marginBottom) || 0
+    return top <= middle && bottom + marginBottom >= middle
+  })?.id ?? null
+
+  const hero = document.querySelector('.o-hero')
+  const header = document.querySelector<HTMLElement>('.o-header')
+  isDark.value = !!hero && !!header && hero.getBoundingClientRect().bottom <= header.offsetHeight
+  document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+      ?.setAttribute('content', isDark.value ? '#252734' : '#333646')
 }
 
-if (process.client) {
-  self.addEventListener("scroll", () => {
-    const items = document.querySelectorAll('.o-header .m-nav .a-nav__item');
-    items.forEach(item => {
-      let isOnScreen = checkIfIsOnScreen(item);
-      if (isOnScreen) {
-        item.classList.add('-item-active');
-      } else {
-        item.classList.remove('-item-active');
-      }
-    });
-    isDarkBackground();
-  })
-}
-
+onMounted(() => {
+  update()
+  self.addEventListener('scroll', update, {passive: true})
+})
+onBeforeUnmount(() => self.removeEventListener('scroll', update))
 </script>
 
 <template>
-  <header class="o-header -md-position-sticky">
+  <header class="o-header -md-position-sticky" :class="{'-background-dark': isDark}">
     <div class="m-header__wrapper -container -display-row -justify-between">
-      <div class="a-logo__icon" @click="scrollToTop"></div>
-      <ul class="m-nav -position-fixed -md-position-static">
-        <li class="a-nav__item" data-item="layout" @click="scrollToId('layout')">
-          <i class="a-icon -layers"></i>
-          <span>Layout</span>
-        </li>
-        <li class="a-nav__item" data-item="responsive" @click="scrollToId('responsive')">
-          <i class="a-icon -grid"></i><span>Responsive</span>
-        </li>
-        <li class="a-nav__item" data-item="modifiers" @click="scrollToId('modifiers')">
-          <i class="a-icon -tool"></i><span>Modifiers</span>
-        </li>
-      </ul>
+      <a class="a-logo__icon" href="#top" aria-label="Aguia, back to top"></a>
+      <nav aria-label="Documentation sections">
+        <ul class="m-nav -position-fixed -md-position-static">
+          <li v-for="section in sections" :key="section.id">
+            <a class="a-nav__item" :class="{'-item-active': activeId === section.id}" :href="`#${section.id}`"
+               :aria-current="activeId === section.id ? 'location' : undefined">
+              <i class="a-icon" :class="section.icon" aria-hidden="true"></i><span>{{ section.label }}</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
     </div>
   </header>
 </template>
-
-<style scoped>
-
-</style>

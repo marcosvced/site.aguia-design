@@ -2,7 +2,7 @@
     position: relative;
     padding-left: 1.5rem;
     color: var(--c-light);
-    opacity: .5;
+    opacity: .75;
 }
 .m-header .a-header__abstract:before {
     content: "";
@@ -17,5 +17,5 @@
     opacity: .5;
 }
 .m-header .a-header__description {
-    opacity: .65;
+    opacity: .8;
 }

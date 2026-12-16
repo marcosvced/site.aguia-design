@@ -3,11 +3,11 @@
     <header class="m-header -col-12 -mb-2">
       <h2 class="a-header__tile">Flex box behaviors</h2>
       <p class="a-header__description -col-12 -lg-col-9">
-        Quickly manage the layout direction and alignment with a full suite of responsive flexbox utilities.
+        Manage layout direction and alignment with responsive flexbox utilities. They apply to elements that also have a <code class="a-code -code-inline">-display-row</code> or <code class="a-code -code-inline">-display-column</code> class.
       </p>
     </header>
     <div class="m-text__wrapper">
-      <p class="a-flex-modifiers__text">Use align-items utilities on flexbox containers to change the alignment of flex items on the cross axis (the y-axis to start, x-axis if flex-direction: column).<br/>Choose from start, end, center, baseline, or stretch (browser default).</p>
+      <p class="a-flex-modifiers__text">Use align-items utilities on flexbox containers to change the alignment of flex items on the cross axis (the y-axis by default, the x-axis with <code class="a-code -code-inline">-display-column</code>).<br/>Choose from start, center, end or stretch (the browser default).</p>
     </div>
     <div class="-display-row -gap -wrap">
       <div class="m-flex-modifiers-wrapper -display-row -flex-box -align-start -mb-1 -col-12 -ip-col-4">
@@ -36,7 +36,7 @@
       </div>
     </div>
     <div class="m-text__wrapper">
-      <p class="a-flex-modifiers__text">Use justify-content utilities on flexbox containers to change the alignment of flex items on the main axis (the x-axis to start, y-axis if flex-direction: column).<br/>Choose from start, end, center, etc.</p>
+      <p class="a-flex-modifiers__text">Use justify-content utilities on flexbox containers to change the alignment of flex items on the main axis (the x-axis by default, the y-axis with <code class="a-code -code-inline">-display-column</code>).<br/>Choose from start, center, end, between, around and evenly.</p>
     </div>
     <div class="-display-row -gap -wrap">
       <div class="m-flex-modifiers-wrapper -display-row -flex-box -justify-start -align-center -mb-1 -col-12 -ip-col-4">
@@ -89,10 +89,9 @@
       </div>
     </div>
     <div class="m-text__wrapper">
-      <p class="a-flex-modifiers__text">Other flex-box modifiers are:</p>
+      <p class="a-flex-modifiers__text">Other flexbox modifiers:</p>
       <ul class="m-flex-modifiers__list -list-code">
         <li class="a-list__item">-align-stretch</li>
-        <li class="a-list__item">-justify-stretch</li>
         <li class="a-list__item">-justify-evenly</li>
         <li class="a-list__item -md-display-none">-justify-around</li>
         <li class="a-list__item -md-display-none">-justify-between</li>
@@ -101,7 +100,7 @@
         <li class="a-list__item">-display-row-reverse</li>
         <li class="a-list__item">-display-column</li>
         <li class="a-list__item">-display-column-reverse</li>
-        <li class="a-list__item">-order-n</li>
+        <li class="a-list__item">-col-order-n <span class="a-list__hint">(see More modifiers)</span></li>
       </ul>
     </div>
   </section>

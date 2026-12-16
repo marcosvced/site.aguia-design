@@ -13,5 +13,8 @@
     "@types/node": "^18.17.0",
     "netlify-cli": "^16.7.0",
     "nuxt": "^3.6.5"
+  },
+  "dependencies": {
+    "@devler/aguia-css": "1.5.0"
   }
 }
