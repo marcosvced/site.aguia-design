@@ -9,48 +9,49 @@
       </p>
     </header>
 
-    <div class="-display-row -gap -wrap">
-      <div class="m-get-started__step -col-12 -ip-col-6">
-        <h3 class="a-get-started__title">1. Install</h3>
-        <pre><code class="-markup">npm i {{ release.package }}</code></pre>
-      </div>
-      <div class="m-get-started__step -col-12 -ip-col-6">
-        <h3 class="a-get-started__title">2. Import it once, globally</h3>
-        <pre><code class="-markup">/* In your main CSS file */
-@import "{{ release.package }}/aguia.min.css";
+    <CodeTabs id="install" label="Installation options" :tabs="tabs"/>
 
-// Or from JS (Vite, Nuxt, webpack…)
-import '{{ release.package }}/aguia.min.css'</code></pre>
-      </div>
-      <div class="m-get-started__step -col-12 -ip-col-6">
-        <h3 class="a-get-started__title">No build step? Use the CDN</h3>
-        <pre><code class="-markup">&lt;link rel="stylesheet"
-      href="{{ links.cdn }}"&gt;</code></pre>
-      </div>
-      <div class="m-get-started__step -col-12 -ip-col-6">
-        <h3 class="a-get-started__title">Customise with SCSS</h3>
-        <pre><code class="-markup">// npm i {{ release.scssPackage }}
-$layout-grid-gutter: 1rem;   // default .75rem
-$layout-grid-count: 12;
-$layout-grid-max-width: lg;  // breakpoint name
-
-@import "{{ release.scssPackage }}/scss/main";</code></pre>
-      </div>
-    </div>
-
-    <div class="m-text__wrapper -pt-3">
-      <p>Then use the classes in your markup:</p>
-    </div>
-    <pre><code class="-markup">&lt;main class="-container"&gt;
-  &lt;div class="-display-row -gap -wrap"&gt;
-    &lt;article class="-col-12 -md-col-6 -lg-col-4"&gt;…&lt;/article&gt;
-    &lt;article class="-col-12 -md-col-6 -lg-col-4"&gt;…&lt;/article&gt;
-    &lt;article class="-col-12 -lg-col-4"&gt;…&lt;/article&gt;
-  &lt;/div&gt;
-&lt;/main&gt;</code></pre>
+    <h3 class="a-get-started__title">Then use the classes in your markup</h3>
+    <CodeBlock :code="usage" lang="html"/>
   </section>
 </template>
 
 <script setup lang="ts">
+import type {CodeTab} from '~/components/CodeTabs.vue'
+import usage from '~/examples/usage.html?raw'
 import {links, release} from '~/utils/release'
+
+const tabs: CodeTab[] = [
+  {
+    title: 'npm',
+    description: 'Install the compiled CSS and import it once, globally.',
+    blocks: [
+      {code: `npm i ${release.package}`, lang: 'bash', label: 'Terminal'},
+      {code: `/* In your main CSS file */\n@import "${release.package}/aguia.min.css";`, lang: 'css'},
+      {code: `// Or from JS (Vite, Nuxt, webpack…)\nimport '${release.package}/aguia.min.css'`, lang: 'js', label: 'JS'},
+    ],
+  },
+  {
+    title: 'CDN',
+    description: 'No build step: add the stylesheet to the <head> of your page.',
+    blocks: [
+      {code: `<link rel="stylesheet" href="${links.cdn}">`, lang: 'html'},
+    ],
+  },
+  {
+    title: 'SCSS',
+    description: 'Install the SCSS sources to change the gutter, the number of columns or the container width.',
+    blocks: [
+      {code: `npm i ${release.scssPackage}`, lang: 'bash', label: 'Terminal'},
+      {
+        code: `$layout-grid-gutter: 1rem;   // default .75rem
+$layout-grid-count: 12;
+$layout-grid-max-width: lg;  // breakpoint name used as the container max width
+
+@import "${release.scssPackage}/scss/main";`,
+        lang: 'scss',
+      },
+    ],
+  },
+]
 </script>

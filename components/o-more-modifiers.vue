@@ -16,22 +16,7 @@
         <code class="a-code -code-inline">-col-order-n</code> sets <code>order: n</code> (1 to 12) on flex items.
       </p>
     </div>
-    <div class="m-grid-wrapper -display-row">
-      <div class="a-box -radius -col-6 -col-offset-3"><p>-col-6 -col-offset-3</p></div>
-    </div>
-    <div class="m-grid-wrapper -display-row -gap -mb-2">
-      <div class="a-box -radius -col-4 -col-order-3"><p>1st</p></div>
-      <div class="a-box -radius -col-4 -col-order-2"><p>2nd</p></div>
-      <div class="a-box -radius -col-4 -col-order-1"><p>3rd</p></div>
-    </div>
-    <pre class="-mb-4"><code class="-markup">&lt;div class="-display-row"&gt;
-    &lt;div class="-col-6 -col-offset-3"&gt;…&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="-display-row -gap"&gt;
-    &lt;div class="-col-4 -col-order-3"&gt;1st&lt;/div&gt;
-    &lt;div class="-col-4 -col-order-2"&gt;2nd&lt;/div&gt;
-    &lt;div class="-col-4 -col-order-1"&gt;3rd&lt;/div&gt;
-&lt;/div&gt;</code></pre>
+    <DemoBlock :code="offsetOrder"/>
 
     <h3 class="a-more-modifiers__title">Spacing</h3>
     <div class="m-text__wrapper">
@@ -132,6 +117,8 @@
 </template>
 
 <script setup lang="ts">
+import offsetOrder from '~/examples/offset-order.html?raw'
+
 const utilities: [string, string][] = [
   ['-display-block', 'display: block'],
   ['-display-inline-block', 'display: inline-block'],
