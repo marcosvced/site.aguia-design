@@ -4,8 +4,8 @@
       <h2 class="a-header__tile">Grid layout</h2>
       <p class="a-header__description -col-12 -lg-col-9">
         The default grid is a twelve column fluid grid.<br>
-        You can use a <code class="a-code -code-inline">o-container</code> or <code class="a-code -code-inline">-contianer</code> css class which add a with of 1366px that shrinks with the browser or device at smaller sizes.
-        The max width can be changed with the variable CSS <code class="a-code -code-inline">--container-size</code> and all columns will resize according to it.
+        Wrap your content in an <code class="a-code -code-inline">o-container</code> or <code class="a-code -code-inline">-container</code> class: it sets a max width of 1366px and shrinks with the browser or device at smaller sizes.
+        Change the max width with the <code class="a-code -code-inline">--container-size</code> CSS custom property and every column resizes accordingly.
       </p>
     </header>
     <div class="m-grid-wrapper -display-row">
@@ -63,8 +63,8 @@
     </div>
     <div class="m-text__wrapper -pt-5">
       <p class="a-gutter__text">
-        To use the <code class="a-code -code-inline">-col-</code> modifier it is not necessary to have a parent modifier of <code class="a-code -code-inline">-display-row</code> type <br/>
-        but you can use the modifier <code class="a-code -code-inline">-display-row</code> to display the columns as a Flex-box row.
+        The <code class="a-code -code-inline">-col-</code> modifier does not need a <code class="a-code -code-inline">-display-row</code> parent,<br/>
+        but adding <code class="a-code -code-inline">-display-row</code> to the parent lays the columns out as a flexbox row.
       </p>
     </div>
     <pre>

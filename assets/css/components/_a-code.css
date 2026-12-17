@@ -37,3 +37,13 @@ code.-markup {
 code.-markup::-webkit-scrollbar {
     height: 5px;
 }
+
+a.a-code.-link {
+    text-decoration: underline;
+    text-decoration-color: rgb(235 235 236 / .4);
+    text-underline-offset: 4px;
+}
+
+a.a-code.-link:hover {
+    color: var(--c-primary);
+}

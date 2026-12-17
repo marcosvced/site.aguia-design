@@ -2,14 +2,10 @@
   <section class="o-gap-wrap -container -mb-5">
     <header class="m-header -col-12 -mb-2">
       <h2 class="a-header__tile"><code>-gap</code> and <code>-wrap</code> modifiers</h2>
-      <!-- <p class="a-header__description -col-12 -lg-col-9">
-          The most sensible combination of modifiers is the use of <code class="a-code -code-inline"> -gap </code> and <code class="a-code -code-inline"> -wrap </code> in the same row. Because if the row breaks, the column shown as the last one doesn't remove the gap.
-          In this case should by remove and restore the gap with the modifiers <code class="a-code -code-inline">-remove-gap</code> and <code class="a-code -code-inline">-restore-gap</code>.
-
-       </p>
-       <p  class="a-header__description -col-12 -lg-col-9">
-           This is so because Aguia doesn't use negative padding or margins to define columns and rows.
-       </p>-->
+      <p class="a-header__description -col-12 -lg-col-9">
+        Combine both on the same row to get gutters that also work when the columns wrap.
+        Aguia uses the CSS <code class="a-code -code-inline">gap</code> property, so there are no negative margins to compensate.
+      </p>
     </header>
     <div class="m-grid-wrapper -display-row -gap -wrap">
       <div class="a-box -radius  -col-12 -ip-col-6  -lg-col-4">

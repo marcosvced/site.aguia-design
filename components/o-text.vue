@@ -3,7 +3,7 @@
     <header class="m-header -col-12 -mb-2">
       <h2 class="a-header__tile">Text alignment</h2>
       <p class="a-header__description -col-12 -lg-col-9">
-        Easily realign text to components with text alignment classes.
+        Realign text with the text alignment classes.
       </p>
     </header>
     <div class="m-text-wrapper -display-row -gap">

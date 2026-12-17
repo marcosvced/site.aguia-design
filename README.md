@@ -1,63 +1,21 @@
-# Nuxt 3 Minimal Starter
+# Aguia — documentation site
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Source of [aguia-design.netlify.app](https://aguia-design.netlify.app/), the docs for
+[Aguia](https://github.com/marcosvced/aguia-design), a lightweight responsive CSS grid & utility library.
 
-## Setup
+It is a single-page Nuxt 3 app. The site is styled with the published `@devler/aguia-css` package, so every
+demo runs on the real release.
 
-Make sure to install the dependencies:
+## Development
 
 ```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
 yarn install
+yarn dev      # http://localhost:3000
+yarn build    # production build (Netlify runs this)
 ```
 
-## Development Server
+## Releasing a new Aguia version
 
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm run dev
-
-# yarn
-yarn dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm run build
-
-# yarn
-yarn build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm run preview
-
-# yarn
-yarn preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+1. Bump `@devler/aguia-css` in `package.json`.
+2. Copy its `aguia.min.css` to `public/downloads/aguia-<version>.min.css`.
+3. Update `version`, `date` and `changelog` in `utils/release.ts`. Header, footer, download and CDN links all read from it.
