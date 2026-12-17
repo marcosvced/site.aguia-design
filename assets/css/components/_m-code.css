@@ -1,0 +1,110 @@
+/* Code block: language label + copy button + highlighted body */
+.m-code {
+    margin: 0 0 .75rem;
+    border-radius: var(--border-radius);
+    background-color: var(--c-medium-dark);
+    overflow: hidden;
+}
+
+.m-code__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .35rem .5rem .35rem 1.25rem;
+    border-bottom: 1px solid var(--c-dark);
+}
+
+.a-code__lang {
+    font-size: .75rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: rgb(235 235 236 / .8);
+}
+
+.a-code__copy {
+    padding: .3rem .75rem;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--c-light);
+    font: inherit;
+    font-size: .8rem;
+    cursor: pointer;
+    transition: border-color .2s ease, color .2s ease;
+}
+
+.a-code__copy:hover {
+    border-color: rgb(235 235 236 / .35);
+    color: var(--c-primary);
+}
+
+.m-code__body pre {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    border-radius: 0;
+    white-space: pre;
+    overflow-x: auto;
+    font-size: .9rem;
+    line-height: 1.6;
+    tab-size: 2;
+}
+
+.m-code__body pre code {
+    font-size: inherit;
+}
+
+.m-code__body pre::-webkit-scrollbar {
+    height: 5px;
+}
+
+/* Live demo + its snippet */
+.m-demo {
+    margin-bottom: 1.5rem;
+}
+
+.m-demo__preview {
+    margin-bottom: .75rem;
+}
+
+/* Tabs */
+.m-code-tabs__list {
+    display: flex;
+    gap: .25rem;
+    margin-bottom: .75rem;
+    border-bottom: 1px solid var(--c-medium-light);
+}
+
+.a-code-tabs__tab {
+    position: relative;
+    padding: .6rem 1rem;
+    border: 0;
+    background: transparent;
+    color: rgb(235 235 236 / .8);
+    font: inherit;
+    cursor: pointer;
+}
+
+.a-code-tabs__tab:hover {
+    color: var(--c-light);
+}
+
+.a-code-tabs__tab.-tab-active {
+    color: var(--c-light);
+    font-weight: 700;
+}
+
+.a-code-tabs__tab.-tab-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    border-radius: 3px;
+    background-color: var(--c-primary);
+}
+
+.a-code-tabs__description {
+    margin: 0 0 .75rem;
+    color: rgb(235 235 236 / .8);
+}
