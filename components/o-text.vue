@@ -6,16 +6,10 @@
         Realign text with the text alignment classes.
       </p>
     </header>
-    <div class="m-text-wrapper -display-row -gap">
-      <p class="a-text -radius -col-4">
-        -text-left
-      </p>
-      <p class="a-text -text-center -radius -col-4">
-        -text-center
-      </p>
-      <p class="a-text -text-right -radius -col-4">
-        -text-right
-      </p>
-    </div>
+    <DemoBlock :code="example"/>
   </section>
 </template>
+
+<script setup lang="ts">
+import example from '~/examples/text-align.html?raw'
+</script>

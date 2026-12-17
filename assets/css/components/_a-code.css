@@ -27,17 +27,6 @@ h2 > code {
     background-color: var(--c-dark);
 }
 
-code.-markup {
-    white-space: pre;
-    display: block;
-    width: 100%;
-    overflow-x: auto;
-}
-
-code.-markup::-webkit-scrollbar {
-    height: 5px;
-}
-
 a.a-code.-link {
     text-decoration: underline;
     text-decoration-color: rgb(235 235 236 / .4);

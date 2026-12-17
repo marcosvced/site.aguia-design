@@ -26,11 +26,6 @@
     opacity: .8;
 }
 
-.o-get-started pre,
-.o-more-modifiers pre {
-    padding: 1rem 1.5rem;
-}
-
 /* Changelog */
 .m-changelog__list {
     list-style: none;

@@ -9,6 +9,11 @@
     font-size: clamp(.8rem, 2vw, 1rem);
     white-space: nowrap;
     overflow: hidden;
+    font-weight: 600;
+}
+
+.a-box > p {
+    margin: 0;
 }
 
 .a-text {
