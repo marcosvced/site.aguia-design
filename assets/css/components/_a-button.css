@@ -1,8 +1,6 @@
 .a-button.-btn-link {
     text-decoration: none;
-    color: var(--c-dark);
-    font-weight: 700;
-    transition: color .4s ease;
+    color: var(--c-light);
     font-size: 1.25rem;
     display: flex;
     align-items: center;
@@ -37,11 +35,6 @@
 .a-button.-btn-link:hover .a-icon,
 .a-button.-btn-link:focus-visible .a-icon {
     transform: rotate(90deg);
-}
-
-.a-button.-btn-link:hover,
-.a-button.-btn-link:focus-visible {
-    color: var(--c-light);
 }
 
 .a-button.-btn-link:hover:before,
